@@ -32,14 +32,6 @@ echo "==> ~/.gitconfig"
 # git lee ~/.config/git/config de forma nativa (XDG). No se necesita ~/.gitconfig.
 rm -f "$HOME/.gitconfig"
 
-echo "==> ~/.gotoh"
-mkdir -p "$HOME/.gotoh/bin"
-ln -sf "$HOME/.config/gotoh/bin/gotoh" "$HOME/.gotoh/bin/gotoh"
-if [[ ! -f "$HOME/.gotoh/secrets" ]]; then
-  cp "$HOME/.config/gotoh/secrets.template" "$HOME/.gotoh/secrets"
-  echo "  ⚠️  Llena $HOME/.gotoh/secrets con tus tokens antes de usar Gotoh."
-fi
-
 echo "==> portfolio"
 mkdir -p "$PORTFOLIO"
 [[ -d "$PORTFOLIO/personal_agent" ]] || \
@@ -51,16 +43,6 @@ ln -sf "$HOME/.config/claude/settings.json" "$HOME/.claude/settings.json"
 
 echo ""
 echo "✅ Setup base completo."
-echo ""
-echo "Credenciales pendientes (llenar en ~/.gotoh/secrets y ~/.env de personal_agent):"
-echo "  • ANTHROPIC_API_KEY   → console.anthropic.com"
-echo "  • NOTION_TOKEN        → Notion → Settings → Connections → Gotoh"
-echo "  • GITHUB_TOKEN        → github.com → Settings → Developer settings → PAT"
-echo "  • SLACK_BOT_TOKEN     → api.slack.com → Apps → Gotoh"
-echo "  • SLACK_SOCKET_TOKEN  → api.slack.com → Apps → Gotoh"
-echo "  • OUTLOOK_CLIENT_ID   → Azure Portal → App registrations → Gotoh"
-echo "  • APPLE_ID + password → appleid.apple.com (app-specific password)"
-echo "  • gmail_credentials.json → Google Cloud Console → OAuth 2.0 clients"
 echo ""
 echo "Pasos manuales:"
 echo "  1. Abre una nueva terminal para que tome el .zshrc"

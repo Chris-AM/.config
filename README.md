@@ -25,25 +25,6 @@ El script instala Homebrew packages, oh-my-zsh, plugins, symlinks, crontab y rep
 
 ---
 
-## Credenciales (post-bootstrap)
-
-Llenar `~/.gotoh/secrets` y `~/portfolio/personal_agent/.env`:
-
-| Variable | Fuente |
-|---|---|
-| `ANTHROPIC_API_KEY` | console.anthropic.com |
-| `NOTION_TOKEN` | Notion → Settings → Connections → Gotoh |
-| `GITHUB_TOKEN` | github.com → Settings → Developer settings → PAT |
-| `SLACK_BOT_TOKEN` | api.slack.com → Apps → Gotoh |
-| `SLACK_SOCKET_TOKEN` | api.slack.com → Apps → Gotoh |
-| `OUTLOOK_CLIENT_ID` | Azure Portal → App registrations → Gotoh |
-| `APPLE_ID` + app-specific password | appleid.apple.com |
-| `gmail_credentials.json` | Google Cloud Console → OAuth 2.0 clients → descargar JSON |
-
-Los tokens de sesión OAuth (`gmail_token.json`, `outlook_token.json`) se regeneran solos en el primer run de `email_processor.py`.
-
----
-
 ## Estructura relevante
 
 ```
@@ -55,7 +36,6 @@ Los tokens de sesión OAuth (`gmail_token.json`, `outlook_token.json`) se regene
 │   └── config         ← git global (leído nativamente por XDG)
 ├── gotoh/
 │   ├── bin/gotoh      ← script gotoh en PATH
-│   ├── secrets.template
 │   └── crontab.txt    ← crons de Gotoh
 ├── claude/
 │   └── settings.json  ← Claude Code

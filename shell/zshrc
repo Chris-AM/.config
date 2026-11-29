@@ -37,5 +37,3 @@ export PATH="$HOME/fvm/default/bin:$PATH"
 # gotoh
 export PATH="$HOME/.config/gotoh/bin:$PATH"
 
-# secrets (fuera de git — nunca trackear)
-[[ -f ~/.gotoh/secrets ]] && source ~/.gotoh/secrets
