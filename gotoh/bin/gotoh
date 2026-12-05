@@ -1,4 +1,14 @@
 #!/bin/sh
 # Lanzador de Gotoh: la lógica vive en el núcleo (repo Gotoh, src/lanzador). Aquí solo se llama (SPEC_lanzador D2).
+# CK7 (SPEC_checks_instancia_v0): `gotoh <módulo> …` abre el CLI del módulo si existe (correo, respaldo, instancia…).
+# Solo nombres en minúsculas y guiones: nada de rutas («../») ni el propio lanzador.
+case "$1" in
+  "" | *[!a-z-]* | lanzador) ;;
+  *)
+    if [ -n "$GOTOH_NUCLEO" ] && [ -f "$GOTOH_NUCLEO/src/$1/presentation/cli.ts" ]; then
+      modulo="$1"; shift
+      exec node --disable-warning=ExperimentalWarning "$GOTOH_NUCLEO/src/$modulo/presentation/cli.ts" "$@"
+    fi ;;
+esac
 [ -n "$GOTOH_NUCLEO" ] || { echo "gotoh: falta GOTOH_NUCLEO; se abre claude sin contexto" >&2; exec claude "$@"; }
-exec node "$GOTOH_NUCLEO/src/lanzador/main.ts" "$@"
+exec node --disable-warning=ExperimentalWarning "$GOTOH_NUCLEO/src/lanzador/presentation/cli.ts" "$@"

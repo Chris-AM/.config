@@ -26,3 +26,6 @@ neonctl/
 cagent/
 ponytail/
 
+
+# qmd: estado local (trusted.json), no se versiona
+qmd/

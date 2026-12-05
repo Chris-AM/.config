@@ -21,7 +21,7 @@ git clone git@github.com:Chris-AM/.config.git ~/.config
 bash ~/.config/bootstrap.sh
 ```
 
-El script instala Homebrew packages, oh-my-zsh, plugins, symlinks, crontab y repos. Termina con una lista de credenciales a completar manualmente.
+El script instala Homebrew packages, oh-my-zsh, plugins, symlinks y repos.
 
 ---
 
@@ -35,8 +35,7 @@ El script instala Homebrew packages, oh-my-zsh, plugins, symlinks, crontab y rep
 ├── git/
 │   └── config         ← git global (leído nativamente por XDG)
 ├── gotoh/
-│   ├── bin/gotoh      ← script gotoh en PATH
-│   └── crontab.txt    ← crons de Gotoh
+│   └── bin/gotoh      ← script gotoh en PATH
 ├── claude/
 │   └── settings.json  ← Claude Code
 ├── nvim/              ← LazyVim
